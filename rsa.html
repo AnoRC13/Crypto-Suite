@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSA Cryptography - Crypto Suite</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="rsa-page layered-bg">
+    <!-- Floating Background -->
+    <div class="floating-bg">
+        <div class="floating-item">🔑</div>
+        <div class="floating-item">🔐</div>
+        <div class="floating-item">🔒</div>
+        <div class="floating-item">✍️</div>
+        <div class="floating-item">✅</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed-nav">
+        <a href="index.html" class="logo">🔐 Crypto Suite</a>
+        <ul>
+            <li><a href="index.html" class="nav-item-3d">Home</a></li>
+            <li><a href="aes.html" class="nav-item-3d">AES</a></li>
+            <li><a href="rsa.html" class="nav-item-3d active">RSA</a></li>
+            <li><a href="sha.html" class="nav-item-3d">SHA</a></li>
+            <li><a href="caesar.html" class="nav-item-3d">Caesar</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- 3D Hero Card -->
+        <div class="card-3d" style="margin-bottom: 40px; text-align: center;">
+            <div class="icon-3d-container">
+                <div class="icon-3d">
+                    <div class="icon-3d-content">🔑</div>
+                </div>
+            </div>
+            <h1 class="text-3d">RSA Cryptography</h1>
+            <p>Asymmetric Encryption with Public/Private Key Pairs</p>
+        </div>
+
+        <!-- 3D Cube Animation -->
+        <div class="cube-3d">
+            <div class="cube-face cube-front">🔐</div>
+            <div class="cube-face cube-back">🔓</div>
+            <div class="cube-face cube-right">✍️</div>
+            <div class="cube-face cube-left">✅</div>
+            <div class="cube-face cube-top">🔑</div>
+            <div class="cube-face cube-bottom">🛡️</div>
+        </div>
+
+        <!-- Key Visual -->
+        <div class="key-visual-3d">
+            <div class="key-card-3d">
+                <div class="key-icon">🔑</div>
+                <div class="key-label">Public Key</div>
+                <div class="key-desc">Share openly</div>
+            </div>
+            <div class="key-card-3d">
+                <div class="key-icon">🔒</div>
+                <div class="key-label">Private Key</div>
+                <div class="key-desc">Keep secret</div>
+            </div>
+        </div>
+
+        <!-- Key Generation Section -->
+        <div class="card-3d" style="border-left: 5px solid var(--primary); margin-bottom: 40px;">
+            <h2>1. Generate Key Pair</h2>
+            <p>Generate your keys. Share <strong>Public Key</strong> openly. Keep <strong>Private Key</strong> secret.</p>
+            <div class="button-group">
+                <button class="btn-3d" onclick="generateRSAKeys()"><span>🔑 Generate New Keys</span></button>
+                <button class="btn-3d btn-clear" onclick="clearRSAKeys()"><span>🗑️ Clear Keys</span></button>
+            </div>
+            <div id="key-status" style="margin: 10px 0; color: var(--primary); font-weight: bold;"></div>
+            <div class="split-view">
+                <div>
+                    <label>📤 Public Key (Share with others)</label>
+                    <textarea id="rsa-pub" class="input-3d" readonly placeholder="Generated public key will appear here..."></textarea>
+                </div>
+                <div>
+                    <label>🔒 Private Key (Keep secret!)</label>
+                    <textarea id="rsa-priv" class="input-3d" readonly placeholder="Generated private key will appear here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Operation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openMainTab('encryption')">🔒 Encryption/Decryption</button>
+            <button class="tab-btn" onclick="openMainTab('signing')">✍️ Signing/Verification</button>
+        </div>
+
+        <!-- ENCRYPTION SECTION -->
+        <div id="encryption" class="main-tab-content active">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openSubTab('enc-sender')">Sender (Encrypt)</button>
+                <button class="tab-btn" onclick="openSubTab('enc-receiver')">Receiver (Decrypt)</button>
+            </div>
+
+            <!-- Encryption Sender -->
+            <div id="enc-sender" class="sub-tab-content active">
+                <div class="sender-mode card-3d">
+                    <h2>📤 Sender Mode - Encrypt</h2>
+                    <p>Encrypt a message using the Receiver's Public Key.</p>
+                    <label>Receiver's Public Key</label>
+                    <textarea id="enc-send-pub" class="input-3d" placeholder="Paste receiver's public key here..."></textarea>
+                    <label>Message to Encrypt</label>
+                    <textarea id="enc-send-msg" class="input-3d" placeholder="Enter your secret message..."></textarea>
+                    <div class="button-group">
+                        <button class="btn-3d" onclick="rsaEncrypt()"><span>🔒 Encrypt</span></button>
+                        <button class="btn-3d btn-clear" onclick="clearField('enc-send-msg')"><span>🗑️ Clear</span></button>
+                    </div>
+                    <label>Encrypted Output (Send to Receiver)</label>
+                    <textarea id="enc-send-out" class="input-3d" readonly></textarea>
+                    <div class="button-group">
+                        <button class="btn-3d" onclick="copyToClipboard('enc-send-out')"><span>📋 Copy</span></button>
+                        <button class="btn-3d btn-clear" onclick="clearField('enc-send-out')"><span>🗑️ Clear</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Encryption Receiver -->
+            <div id="enc-receiver" class="sub-tab-content">
+                <div class="receiver-mode card-3d">
+                    <h2>📥 Receiver Mode - Decrypt</h2>
+                    <p>Decrypt using your Private Key.</p>
+                    <label>Your Private Key</label>
+                    <textarea id="enc-recv-priv" class="input-3d" placeholder="Paste your private key here..."></textarea>
+                    <label>Encrypted Message</label>
+                    <textarea id="enc-recv-msg" class="input-3d" placeholder="Paste encrypted message here..."></textarea>
+                    <div class="button-group">
+                        <button class="btn-3d" onclick="rsaDecrypt()"><span>🔓 Decrypt</span></button>
+                        <button class="btn-3d btn-clear" onclick="clearField('enc-recv-msg')"><span>🗑️ Clear</span></button>
+                    </div>
+                    <label>Decrypted Output</label>
+                    <textarea id="enc-recv-out" class="input-3d" readonly></textarea>
+                    <div class="button-group">
+                        <button class="btn-3d" onclick="copyToClipboard('enc-recv-out')"><span>📋 Copy</span></button>
+                        <button class="btn-3d btn-clear" onclick="clearField('enc-recv-out')"><span>🗑️ Clear</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIGNING SECTION -->
+        <div id="signing" class="main-tab-content">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openSubTab('sign-sender')">Sender (Sign)</button>
+                <button class="tab-btn" onclick="openSubTab('sign-receiver')">Receiver (Verify)</button>
+            </div>
+
+            <!-- Signing Sender -->
+            <div id="sign-sender" class="sub-tab-content active">
+                <div class="sender-mode card-3d">
+                    <h2>✍️ Sender Mode - Sign</h2>
+                    <p>Sign a message with your Private Key to prove authenticity.</p>
+                    <label>Your Private Key</label>
+                    <textarea id="sign-send-priv" class="input-3d" placeholder="Paste your private key here..."></textarea>
+                    <label>Message to Sign</label>
+                    <textarea id="sign-send-msg" class="input-3d" placeholder="Enter message to sign..."></textarea>
+                    <div class="button-group">
+                        <button class="btn-3d" onclick="rsaSign()"><span>✍️ Sign Message</span></button>
+                        <button class="btn-3d btn-clear" onclick="clearField('sign-send-msg')"><span>🗑️ Clear</span></button>
+                    </div>
+                    <label>Digital Signature (Send with message)</label>
+                    <textarea id="sign-send-out" class="input-3d" readonly></textarea>
+                    <div class="button-group">
+                        <button class="btn-3d" onclick="copyToClipboard('sign-send-out')"><span>📋 Copy Signature</span></button>
+                        <button class="btn-3d btn-clear" onclick="clearField('sign-send-out')"><span>🗑️ Clear</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Signing Receiver -->
+            <div id="sign-receiver" class="sub-tab-content">
+                <div class="receiver-mode card-3d">
+                    <h2>✅ Receiver Mode - Verify</h2>
+                    <p>Verify the signature using Sender's Public Key.</p>
+                    <label>Sender's Public Key</label>
+                    <textarea id="sign-recv-pub" class="input-3d" placeholder="Paste sender's public key here..."></textarea>
+                    <label>Original Message</label>
+                    <textarea id="sign-recv-msg" class="input-3d" placeholder="Paste the original message here..."></textarea>
+                    <label>Digital Signature</label>
+                    <textarea id="sign-recv-sig" class="input-3d" placeholder="Paste the signature here..."></textarea>
+                    <div class="button-group">
+                        <button class="btn-3d" onclick="rsaVerify()"><span>✅ Verify Signature</span></button>
+                        <button class="btn-3d btn-clear" onclick="clearSigning()"><span>🗑️ Clear All</span></button>
+                    </div>
+                    <label>Verification Result</label>
+                    <textarea id="sign-recv-out" class="input-3d" readonly></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Box -->
+        <div class="info-box card-3d" style="margin-top: 40px;">
+            <h3>ℹ️ Understanding RSA Operations</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 15px;">
+                <div>
+                    <h4>🔒 Encryption/Decryption</h4>
+                    <ul>
+                        <li><strong>Purpose:</strong> Confidentiality (keep message secret)</li>
+                        <li><strong>Encrypt:</strong> Receiver's Public Key</li>
+                        <li><strong>Decrypt:</strong> Receiver's Private Key</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>✍️ Signing/Verification</h4>
+                    <ul>
+                        <li><strong>Purpose:</strong> Authentication (prove who sent it)</li>
+                        <li><strong>Sign:</strong> Sender's Private Key</li>
+                        <li><strong>Verify:</strong> Sender's Public Key</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer><p>Cryptography Basics © 2025</p></footer>
+    <script src="js/rsa.js"></script>
+    <script>
+        function openMainTab(tabName) {
+            document.querySelectorAll('.main-tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.main-tab-content + .tabs .tab-btn, .tabs .tab-btn').forEach(b => {
+                b.classList.remove('active');
+            });
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function openSubTab(tabName) {
+            const parent = event.target.closest('.main-tab-content') || document.querySelector('.main-tab-content.active');
+            parent.querySelectorAll('.sub-tab-content').forEach(t => t.classList.remove('active'));
+            parent.querySelectorAll('.sub-tab-content + .tabs .tab-btn, .tabs .tab-btn').forEach(b => {
+                if(b.onclick && b.onclick.toString().includes(tabName)) {
+                    b.classList.add('active');
+                }
+            });
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        function clearField(id) {
+            document.getElementById(id).value = '';
+        }
+
+        function copyToClipboard(id) {
+            const text = document.getElementById(id);
+            text.select();
+            document.execCommand('copy');
+            alert('Copied to clipboard!');
+        }
+    </script>
+</body>
+</html>

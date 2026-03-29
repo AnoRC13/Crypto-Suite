@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AES Encryption - Crypto Suite</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body class="aes-page layered-bg">
+    <!-- Floating Background -->
+    <div class="floating-bg">
+        <div class="floating-item">🔒</div>
+        <div class="floating-item">🔐</div>
+        <div class="floating-item">🔑</div>
+        <div class="floating-item">🛡️</div>
+        <div class="floating-item">🔓</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed-nav">
+        <a href="index.html" class="logo">🔐 Crypto Suite</a>
+        <ul>
+            <li><a href="index.html" class="nav-item-3d">Home</a></li>
+            <li><a href="aes.html" class="nav-item-3d active">AES</a></li>
+            <li><a href="rsa.html" class="nav-item-3d">RSA</a></li>
+            <li><a href="sha.html" class="nav-item-3d">SHA</a></li>
+            <li><a href="caesar.html" class="nav-item-3d">Caesar</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- 3D Hero Card -->
+        <div class="card-3d" style="margin-bottom: 40px; text-align: center;">
+            <div class="icon-3d-container">
+                <div class="icon-3d">
+                    <div class="icon-3d-content">🔒</div>
+                </div>
+            </div>
+            <h1 class="text-3d">AES Encryption</h1>
+            <p>Advanced Encryption Standard - Symmetric Key Cryptography</p>
+        </div>
+
+        <!-- Encryption Flow -->
+        <div class="encryption-flow">
+            <div class="flow-step">📤</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">🔐</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">📥</div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('sender')">Sender (Encrypt)</button>
+            <button class="tab-btn" onclick="openTab('receiver')">Receiver (Decrypt)</button>
+        </div>
+
+        <!-- Sender Section -->
+        <div id="sender" class="tab-content active">
+            <div class="sender-mode card-3d">
+                <h2>📤 Sender Mode</h2>
+                <p>Encrypt your message before sending it.</p>
+                <label>Secret Password</label>
+                <input type="password" id="aes-send-key" class="input-3d" placeholder="e.g. MySecret123">
+                <label>Message</label>
+                <textarea id="aes-send-msg" class="input-3d" placeholder="Enter secret message..."></textarea>
+                <div class="button-group">
+                    <button class="btn-3d" onclick="aesEncrypt()"><span>Encrypt Message</span></button>
+                    <button class="btn-3d btn-clear" onclick="clearAES('send')"><span>🗑️ Clear</span></button>
+                </div>
+                <label>Encrypted Output (Send this to Receiver)</label>
+                <textarea id="aes-send-out" class="input-3d" readonly></textarea>
+                <div class="button-group">
+                    <button class="btn-3d" onclick="copyToClipboard('aes-send-out')"><span>📋 Copy</span></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Receiver Section -->
+        <div id="receiver" class="tab-content">
+            <div class="receiver-mode card-3d">
+                <h2>📥 Receiver Mode</h2>
+                <p>Decrypt the message using the shared password.</p>
+                <label>Secret Password</label>
+                <input type="password" id="aes-recv-key" class="input-3d" placeholder="Must match Sender's password">
+                <label>Encrypted Message</label>
+                <textarea id="aes-recv-msg" class="input-3d" placeholder="Paste encrypted text here..."></textarea>
+                <div class="button-group">
+                    <button class="btn-3d" onclick="aesDecrypt()"><span>Decrypt Message</span></button>
+                    <button class="btn-3d btn-clear" onclick="clearAES('recv')"><span>🗑️ Clear</span></button>
+                </div>
+                <label>Decrypted Output</label>
+                <textarea id="aes-recv-out" class="input-3d" readonly></textarea>
+                <div class="button-group">
+                    <button class="btn-3d" onclick="copyToClipboard('aes-recv-out')"><span>📋 Copy</span></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Box -->
+        <div class="info-box card-3d" style="margin-top: 40px;">
+            <h3>ℹ️ How AES Works</h3>
+            <p>Both Sender and Receiver must share the same secret password. The same password is used for both encryption and decryption.</p>
+            <ul>
+                <li><strong>Encryption:</strong> Message + Password = Encrypted Text</li>
+                <li><strong>Decryption:</strong> Encrypted Text + Password = Original Message</li>
+                <li><strong>Security:</strong> Never share your password over insecure channels!</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer><p>Cryptography Basics © 2025</p></footer>
+    <script src="js/aes.js"></script>
+    <script>
+        function openTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function copyToClipboard(id) {
+            const text = document.getElementById(id);
+            text.select();
+            document.execCommand('copy');
+            alert('Copied to clipboard!');
+        }
+    </script>
+</body>
+</html>

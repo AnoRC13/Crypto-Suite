@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Suite - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home-page layered-bg">
+    <!-- Floating Background Decorations -->
+    <div class="floating-bg">
+        <div class="floating-item">🔐</div>
+        <div class="floating-item">🔑</div>
+        <div class="floating-item">🛡️</div>
+        <div class="floating-item">🔒</div>
+        <div class="floating-item">✍️</div>
+        <div class="floating-item">🔓</div>
+        <div class="floating-item">📜</div>
+        <div class="floating-item">🔏</div>
+        <div class="floating-item">🗝️</div>
+        <div class="floating-item">🔑</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed-nav">
+        <a href="index.html" class="logo">🔐 Crypto Suite</a>
+        <ul>
+            <li><a href="#hero" class="nav-item-3d">Home</a></li>
+            <li><a href="#aes-section" class="nav-item-3d">AES</a></li>
+            <li><a href="#rsa-section" class="nav-item-3d">RSA</a></li>
+            <li><a href="#sha-section" class="nav-item-3d">SHA</a></li>
+            <li><a href="#caesar-section" class="nav-item-3d">Caesar</a></li>
+            <li><a href="#footer" class="nav-item-3d">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="full-section hero-section">
+        <div class="section-content">
+            <div class="hero-text">
+                <h1 class="animate-text text-3d">🔐 Welcome to<br><span class="highlight">Crypto Suite</span></h1>
+                <p class="animate-text delay-1">Explore the fundamentals of cryptography through interactive tools. Learn about encryption, decryption, signing, and verification.</p>
+                <div class="hero-badges animate-text delay-2">
+                    <span class="badge badge-blue">🎓 Educational</span>
+                    <span class="badge badge-green">🔒 Secure</span>
+                    <span class="badge badge-yellow">⚡ Fast</span>
+                </div>
+                <div class="hero-cta animate-text delay-3">
+                    <a href="#aes-section" class="btn-3d"><span>Explore Tools ↓</span></a>
+                </div>
+            </div>
+            <div class="hero-visual animate-text delay-2">
+                <div class="lock-animation lock-3d">🔒</div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll to Explore</span>
+            <div class="scroll-arrow">↓</div>
+        </div>
+    </section>
+
+    <!-- AES Section -->
+    <section id="aes-section" class="full-section aes-section">
+        <div class="section-content">
+            <div class="section-icon float-3d">🔒</div>
+            <h2 class="section-title text-3d">AES Encryption</h2>
+            <p class="section-subtitle">Advanced Encryption Standard</p>
+            <div class="section-description">
+                <p>Symmetric encryption using shared passwords. Both sender and receiver use the same secret key to encrypt and decrypt messages.</p>
+                <ul class="feature-list">
+                    <li>✅ Industry Standard (Used by governments & banks)</li>
+                    <li>✅ Fast & Efficient</li>
+                    <li>✅ 128, 192, or 256-bit keys</li>
+                    <li>✅ Perfect for file encryption</li>
+                </ul>
+            </div>
+            <div class="section-roles">
+                <div class="role-card sender card-3d">
+                    <h4>📤 Sender</h4>
+                    <p>Encrypts message with shared password</p>
+                </div>
+                <div class="role-card receiver card-3d">
+                    <h4>📥 Receiver</h4>
+                    <p>Decrypts with same password</p>
+                </div>
+            </div>
+            <a href="aes.html" class="btn-3d"><span>Try AES Tool →</span></a>
+        </div>
+    </section>
+
+    <!-- RSA Section -->
+    <section id="rsa-section" class="full-section rsa-section">
+        <div class="section-content">
+            <div class="section-icon float-3d">🔑</div>
+            <h2 class="section-title text-3d">RSA Cryptography</h2>
+            <p class="section-subtitle">Rivest–Shamir–Adleman</p>
+            <div class="section-description">
+                <p>Asymmetric encryption with public/private key pairs. One key encrypts, the other decrypts. Enables digital signatures and secure key exchange.</p>
+                <ul class="feature-list">
+                    <li>✅ Public Key for encryption</li>
+                    <li>✅ Private Key for decryption</li>
+                    <li>✅ Digital signatures</li>
+                    <li>✅ Secure key exchange</li>
+                </ul>
+            </div>
+            <div class="section-roles">
+                <div class="role-card encrypt card-3d">
+                    <h4>🔒 Encrypt</h4>
+                    <p>Use receiver's public key</p>
+                </div>
+                <div class="role-card decrypt card-3d">
+                    <h4>🔓 Decrypt</h4>
+                    <p>Use your private key</p>
+                </div>
+                <div class="role-card sign card-3d">
+                    <h4>✍️ Sign</h4>
+                    <p>Use your private key</p>
+                </div>
+                <div class="role-card verify card-3d">
+                    <h4>✅ Verify</h4>
+                    <p>Use sender's public key</p>
+                </div>
+            </div>
+            <a href="rsa.html" class="btn-3d"><span>Try RSA Tool →</span></a>
+        </div>
+    </section>
+
+    <!-- SHA Section -->
+    <section id="sha-section" class="full-section sha-section">
+        <div class="section-content">
+            <div class="section-icon float-3d">🔍</div>
+            <h2 class="section-title text-3d">SHA Hashing</h2>
+            <p class="section-subtitle">Secure Hash Algorithm</p>
+            <div class="section-description">
+                <p>One-way cryptographic hashing for data integrity. Creates unique fingerprints of data that cannot be reversed. Perfect for verification.</p>
+                <ul class="feature-list">
+                    <li>✅ One-way function (cannot decrypt)</li>
+                    <li>✅ Fixed 256-bit output</li>
+                    <li>✅ Detects any data changes</li>
+                    <li>✅ Password storage & verification</li>
+                </ul>
+            </div>
+            <div class="hash-visual card-3d">
+                <div class="hash-input">
+                    <span>Hello World</span>
+                    <span class="arrow">↓</span>
+                </div>
+                <div class="hash-output">
+                    <span>a591a6d40bf420404a011733cfb7b190d62c65...</span>
+                </div>
+            </div>
+            <a href="sha.html" class="btn-3d"><span>Try SHA Tool →</span></a>
+        </div>
+    </section>
+
+    <!-- Caesar Section -->
+    <section id="caesar-section" class="full-section caesar-section">
+        <div class="section-content">
+            <div class="section-icon float-3d">📜</div>
+            <h2 class="section-title text-3d">Caesar Cipher</h2>
+            <p class="section-subtitle">Classic Substitution Cipher</p>
+            <div class="section-description">
+                <p>One of the earliest known encryption methods. Each letter is shifted by a fixed number of positions in the alphabet. Perfect for learning cryptography basics.</p>
+                <ul class="feature-list">
+                    <li>✅ Simple & Easy to understand</li>
+                    <li>✅ Educational purpose</li>
+                    <li>✅ Customizable shift value</li>
+                    <li>✅ Historical significance</li>
+                </ul>
+            </div>
+            <div class="caesar-example card-3d">
+                <div class="cipher-row">
+                    <span class="cipher-label">Original:</span>
+                    <span class="cipher-text">A B C D E F G</span>
+                </div>
+                <div class="cipher-row">
+                    <span class="cipher-label">Shift 3:</span>
+                    <span class="cipher-text">D E F G H I J</span>
+                </div>
+            </div>
+            <a href="caesar.html" class="btn-3d"><span>Try Caesar Tool →</span></a>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer id="footer" class="footer-section">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>🔐 Crypto Suite</h2>
+                <p>Educational Cryptography Platform</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="aes.html">AES Tool</a></li>
+                    <li><a href="rsa.html">RSA Tool</a></li>
+                    <li><a href="sha.html">SHA Tool</a></li>
+                    <li><a href="caesar.html">Caesar Tool</a></li>
+                </ul>
+            </div>
+            <div class="footer-info">
+                <h3>About</h3>
+                <p>Built for educational purposes to demonstrate fundamental cryptography concepts.</p>
+                <p style="margin-top: 15px;"><strong>Technologies:</strong> HTML5, CSS3, JavaScript</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Cryptography Basics © 2025</p>
+            <p style="font-size: 0.85rem; opacity: 0.7; margin-top: 10px;">⚠️ For Educational Purposes Only | Not for Production Use</p>
+        </div>
+    </footer>
+
+    <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHA Hashing - Crypto Suite</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body class="sha-page layered-bg">
+    <!-- Floating Background -->
+    <div class="floating-bg">
+        <div class="floating-item">🔍</div>
+        <div class="floating-item">🔐</div>
+        <div class="floating-item">✅</div>
+        <div class="floating-item">🛡️</div>
+        <div class="floating-item">📝</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed-nav">
+        <a href="index.html" class="logo">🔐 Crypto Suite</a>
+        <ul>
+            <li><a href="index.html" class="nav-item-3d">Home</a></li>
+            <li><a href="aes.html" class="nav-item-3d">AES</a></li>
+            <li><a href="rsa.html" class="nav-item-3d">RSA</a></li>
+            <li><a href="sha.html" class="nav-item-3d active">SHA</a></li>
+            <li><a href="caesar.html" class="nav-item-3d">Caesar</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- 3D Hero Card -->
+        <div class="card-3d" style="margin-bottom: 40px; text-align: center;">
+            <div class="icon-3d-container">
+                <div class="icon-3d">
+                    <div class="icon-3d-content">🔍</div>
+                </div>
+            </div>
+            <h1 class="text-3d">SHA-256 Hashing</h1>
+            <p>One-Way Cryptographic Hash Function</p>
+        </div>
+
+        <!-- Hash Animation -->
+        <div class="hash-visual card-3d">
+            <div class="hash-input input-3d">
+                <span>Your Input Text</span>
+            </div>
+            <div class="arrow">↓ SHA-256</div>
+            <div class="hash-output input-3d">
+                <span class="hash-3d">a591a6d40bf420404a011733cfb7b190d62c65...</span>
+            </div>
+        </div>
+
+        <!-- Hash Tool -->
+        <div class="card-3d">
+            <label>Data to Hash</label>
+            <textarea id="sha-input" class="input-3d" placeholder="Enter text to generate hash..."></textarea>
+            <div class="button-group">
+                <button class="btn-3d" onclick="generateHash()"><span>Generate Hash</span></button>
+                <button class="btn-3d btn-clear" onclick="clearSHA()"><span>🗑️ Clear</span></button>
+            </div>
+            <label>SHA-256 Hash Output</label>
+            <textarea id="sha-output" class="input-3d" readonly></textarea>
+            <div class="button-group">
+                <button class="btn-3d" onclick="copyToClipboard('sha-output')"><span>📋 Copy</span></button>
+            </div>
+        </div>
+
+        <!-- Info Box -->
+        <div class="info-box card-3d" style="margin-top: 40px;">
+            <h3>ℹ️ How Hashing Works</h3>
+            <ul>
+                <li><strong>One-Way Function:</strong> You cannot decrypt a hash back to the original text</li>
+                <li><strong>Fixed Length:</strong> SHA-256 always produces 256-bit (64 character) output</li>
+                <li><strong>Unique:</strong> Even a small change in input creates completely different hash</li>
+                <li><strong>Use Cases:</strong> Password storage, file integrity, digital signatures</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer><p>Cryptography Basics © 2025</p></footer>
+    <script>
+        function generateHash() {
+            const input = document.getElementById('sha-input').value;
+            if(!input) return alert("Please enter text to hash");
+            const hash = CryptoJS.SHA256(input).toString();
+            document.getElementById('sha-output').value = hash;
+        }
+
+        function clearSHA() {
+            document.getElementById('sha-input').value = '';
+            document.getElementById('sha-output').value = '';
+        }
+
+        function copyToClipboard(id) {
+            const text = document.getElementById(id);
+            text.select();
+            document.execCommand('copy');
+            alert('Copied to clipboard!');
+        }
+    </script>
+</body>
+</html>

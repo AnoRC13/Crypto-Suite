@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caesar Cipher - Crypto Suite</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="caesar-page layered-bg">
+    <!-- Floating Background -->
+    <div class="floating-bg">
+        <div class="floating-item">📜</div>
+        <div class="floating-item">🔐</div>
+        <div class="floating-item">🔑</div>
+        <div class="floating-item">✍️</div>
+        <div class="floating-item">📝</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed-nav">
+        <a href="index.html" class="logo">🔐 Crypto Suite</a>
+        <ul>
+            <li><a href="index.html" class="nav-item-3d">Home</a></li>
+            <li><a href="aes.html" class="nav-item-3d">AES</a></li>
+            <li><a href="rsa.html" class="nav-item-3d">RSA</a></li>
+            <li><a href="sha.html" class="nav-item-3d">SHA</a></li>
+            <li><a href="caesar.html" class="nav-item-3d active">Caesar</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- 3D Hero Card -->
+        <div class="card-3d" style="margin-bottom: 40px; text-align: center;">
+            <div class="icon-3d-container">
+                <div class="icon-3d">
+                    <div class="icon-3d-content">📜</div>
+                </div>
+            </div>
+            <h1 class="text-3d">Caesar Cipher</h1>
+            <p>Classic Substitution Cipher from Ancient Rome</p>
+        </div>
+
+        <!-- Cipher Example -->
+        <div class="caesar-example card-3d" style="margin-bottom: 40px;">
+            <h3>How It Works</h3>
+            <div class="cipher-row">
+                <span class="cipher-label">Original:</span>
+                <span class="cipher-text float-3d">A B C D E F G H I J K L M</span>
+            </div>
+            <div class="cipher-row">
+                <span class="cipher-label">Shift 3:</span>
+                <span class="cipher-text float-3d">D E F G H I J K L M N O P</span>
+            </div>
+        </div>
+
+        <!-- Cipher Tool -->
+        <div class="card-3d">
+            <label>Message</label>
+            <textarea id="c-msg" class="input-3d" placeholder="Enter your message..."></textarea>
+            <label>Shift Value (1-25)</label>
+            <input type="number" id="c-shift" class="input-3d" value="3" min="1" max="25">
+            <div class="button-group">
+                <button class="btn-3d" onclick="caesar()"><span>Process</span></button>
+                <button class="btn-3d btn-clear" onclick="clearCaesar()"><span>🗑️ Clear</span></button>
+            </div>
+            <label>Result</label>
+            <textarea id="c-out" class="input-3d" readonly></textarea>
+            <div class="button-group">
+                <button class="btn-3d" onclick="copyToClipboard('c-out')"><span>📋 Copy</span></button>
+            </div>
+        </div>
+
+        <!-- Info Box -->
+        <div class="info-box card-3d" style="margin-top: 40px;">
+            <h3>ℹ️ About Caesar Cipher</h3>
+            <ul>
+                <li><strong>Historical:</strong> Used by Julius Caesar for military communications</li>
+                <li><strong>Simple:</strong> Each letter is shifted by a fixed number of positions</li>
+                <li><strong>Easy to Break:</strong> Only 25 possible shifts, can be brute-forced easily</li>
+                <li><strong>Educational:</strong> Perfect for learning cryptography basics</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer><p>Cryptography Basics © 2025</p></footer>
+    <script>
+        function caesar() {
+            const msg = document.getElementById('c-msg').value;
+            const shift = parseInt(document.getElementById('c-shift').value);
+            if(!msg) return alert("Please enter a message");
+            
+            let res = "";
+            for(let i=0; i<msg.length; i++){
+                let c = msg.charCodeAt(i);
+                if(c >= 65 && c <= 90) {
+                    c = ((c - 65 + shift) % 26) + 65;
+                } else if(c >= 97 && c <= 122) {
+                    c = ((c - 97 + shift) % 26) + 97;
+                }
+                res += String.fromCharCode(c);
+            }
+            document.getElementById('c-out').value = res;
+        }
+
+        function clearCaesar() {
+            document.getElementById('c-msg').value = '';
+            document.getElementById('c-out').value = '';
+            document.getElementById('c-shift').value = '3';
+        }
+
+        function copyToClipboard(id) {
+            const text = document.getElementById(id);
+            text.select();
+            document.execCommand('copy');
+            alert('Copied to clipboard!');
+        }
+    </script>
+</body>
+</html>
